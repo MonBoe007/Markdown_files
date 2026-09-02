@@ -27,7 +27,7 @@ robocopy "%BRON%" "%DOEL%" /E /XD _backups /NFL /NDL /NJH /NJS
 set "ROBOCODE=%ERRORLEVEL%"
 if %ROBOCODE% GEQ 8 (
     echo.
-    echo *** FOUT tijdens kopieren (robocopy-code %ROBOCODE%) ***
+    echo *** FOUT tijdens kopieren - robocopy-code %ROBOCODE% ***
     pause
     exit /b 1
 )
