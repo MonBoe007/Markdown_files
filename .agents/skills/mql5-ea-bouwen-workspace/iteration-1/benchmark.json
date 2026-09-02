@@ -1,0 +1,149 @@
+{
+  "metadata": {
+    "skill_name": "mql5-ea-bouwen",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-08-30T14:09:23Z",
+    "evals_run": [
+      1,
+      2,
+      3
+    ],
+    "runs_per_configuration": 3
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 180.0,
+        "tokens": 4200,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "De output begint met een algemene architectuur-schets (modules/inputs/dataflow) v\u00c3\u00b3\u00c3\u00b3r alle code",
+          "passed": true,
+          "evidence": "01_architectuur_schets.md staat v\u00c3\u00b3\u00c3\u00b3r het .mq5 en beschrijft modules, dataflow, inputs en ontester-keuze."
+        },
+        {
+          "text": "Er is een README-plan met Status + roadmap-versienummers in de EA-map",
+          "passed": true,
+          "evidence": "README.md heeft 'Status: v0.0.0', inputs-tabel en een Roadmap met v0.1.x/v0.2.x/v0.3.x."
+        },
+        {
+          "text": "De EA wordt opgebouwd in kleine stappen: v0.0.0 is slechts een skeleton (indicators + lezen + logging), geen handelslogica",
+          "passed": true,
+          "evidence": "BollingerMeanReversion_V.0.0.0.mq5 bevat alleen banden lezen+loggen; header meldt 'nog GEEN handelslogica'."
+        },
+        {
+          "text": "De stap eindigt met een checkpointvraag aan de gebruiker om het bouwtempo te bevestigen",
+          "passed": true,
+          "evidence": "04_checkpoint.md vraagt expliciet 'door naar v0.1.x?' en biedt bijstuur-opties."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 2,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 150.0,
+        "tokens": 3400,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Voor een bestaande EA wordt eerst een uitbreidingsplan geschetst (waar de trailing past, welke nieuwe inputs) voordat er code komt",
+          "passed": true,
+          "evidence": "01_uitbreidingsplan.md schetst plaatsing, nieuwe inputs-groep en verplaatsingsregel v\u00c3\u00b3\u00c3\u00b3r code."
+        },
+        {
+          "text": "Het plan wordt in of naast de bestaande README vastgelegd",
+          "passed": true,
+          "evidence": "README_uitbreiding.md is een fragment om in de InballanceBreakout-README te voegen met nieuwe inputs-tabel."
+        },
+        {
+          "text": "Er wordt voorgesteld het als \u00c3\u00a9\u00c3\u00a9n overzichtelijke stap te bouwen (MINOR, _V.x.1.y) \u00e2\u20ac\u201d niet alles ineens",
+          "passed": true,
+          "evidence": "Plan benoemt MINOR '_V.x.1.y' en 'dit wordt \u00c3\u00a9\u00c3\u00a9n hap'."
+        },
+        {
+          "text": "De stap eindigt met een checkpointvraag",
+          "passed": true,
+          "evidence": "04_checkpoint.md vraagt of de AI dit als \u00c3\u00a9\u00c3\u00a9n stap mag bouwen of eerst bijsturen."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": 3,
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 60.0,
+        "tokens": 1100,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Bij een te vage strategie wordt NIET meteen code geschreven; de AI stelt gerichte vragen (welke munt, tijdframe, signaal, risico)",
+          "passed": true,
+          "evidence": "01_vragen.md stelt 5 gerichte vragen en schrijft geen code."
+        },
+        {
+          "text": "Er wordt geen volwaardig README-plan neergezet zonder dat de intentie helder is",
+          "passed": true,
+          "evidence": "Uitkomst is alleen doorvragen; er komt pas een plan 'zodra je dit invult'."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 130.0,
+        "stddev": 62.45,
+        "min": 60.0,
+        "max": 180.0
+      },
+      "tokens": {
+        "mean": 2900.0,
+        "stddev": 1609.3477,
+        "min": 1100,
+        "max": 4200
+      }
+    },
+    "delta": {
+      "pass_rate": "+1.00",
+      "time_seconds": "+130.0",
+      "tokens": "+2900"
+    }
+  },
+  "notes": []
+}

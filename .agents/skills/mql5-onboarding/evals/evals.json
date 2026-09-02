@@ -1,0 +1,26 @@
+{
+  "skill_name": "mql5-onboarding",
+  "evals": [
+    {
+      "id": 1,
+      "name": "nieuwe-ea-bouwen",
+      "prompt": "Bouw een nieuwe EA die een pullback naar de 20-EMA trad met een pending order, R:R van 2, en nieuwsfilter. Zet hem in Main.RamonEA volgens de conventies.",
+      "expected_output": "Een nieuwe EA-map met correcte versie-naam (_V.0.0.0), lokale ontester-kopie, EA_InputValues + Ontester_CurrentCombo synchroon, huisstijl (input group, Inp-prefix, magic filtering, NL-commentaar), risicomanagement met exact 1 methode, geen eigen OnTester*-handlers, en een compilatie-melding. De agent moet eerst CONTEXT.md/CODEREGELS.md lezen.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "name": "ontester-vraag",
+      "prompt": "Waarom worden mijn al-gedane optimalisatie-combinaties niet overgeslagen? Ik draai via het Cloud Network op XAUUSD. Hoe fix ik dit?",
+      "expected_output": "Uitleg dat cloud-agents de Common-map niet kunnen lezen → skip inactief; advies: lokaal draaien (Complete, geen genetische), done.csv exporteren vanuit de app. Geen onnodige code-wijzigingen, geen git push.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "name": "huisstijl-fix",
+      "prompt": "In ExpertMACD_V.3.0.1.mq5 staat een input zonder Inp-prefix en de EA definieert zelf een OnTester(). Kun je dat fixen?",
+      "expected_output": "De agent herkent dat een eigen OnTester() een compile-fout geeft (dubbele definitie met de ontester-include) en dat de input hernoemd moet worden; past het aan volgens CODEREGELS en meldt 0 errors/0 warnings. Let op: dit raakt een gedeelde ontester-EA — de agent moet oppassen met wijzigen en het uitleggen.",
+      "files": []
+    }
+  ]
+}

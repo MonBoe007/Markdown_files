@@ -1,0 +1,27 @@
+{
+  "eval_id": 2,
+  "eval_name": "uitbreid-plan-trailing-stop",
+  "prompt": "Breid mijn InballanceBreakout EA uit met een trailing stop. Schets eerst het plan.",
+  "assertions": [
+    {
+      "text": "Voor een bestaande EA wordt eerst een uitbreidingsplan geschetst (waar de trailing past, welke nieuwe inputs) voordat er code komt",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Het plan wordt in of naast de bestaande README vastgelegd",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Er wordt voorgesteld het als één overzichtelijke stap te bouwen (MINOR, _V.x.1.y) — niet alles ineens",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "De stap eindigt met een checkpointvraag",
+      "passed": false,
+      "evidence": ""
+    }
+  ]
+}

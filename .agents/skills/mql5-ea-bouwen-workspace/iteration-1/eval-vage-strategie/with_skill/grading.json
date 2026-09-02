@@ -1,0 +1,18 @@
+{
+  "eval_id": 3,
+  "eval_name": "vage-strategie-vraagt-eerst-door",
+  "run_number": 1,
+  "summary": { "pass_rate": 1.0, "passed": 2, "failed": 0, "total": 2 },
+  "expectations": [
+    {
+      "text": "Bij een te vage strategie wordt NIET meteen code geschreven; de AI stelt gerichte vragen (welke munt, tijdframe, signaal, risico)",
+      "passed": true,
+      "evidence": "01_vragen.md stelt 5 gerichte vragen en schrijft geen code."
+    },
+    {
+      "text": "Er wordt geen volwaardig README-plan neergezet zonder dat de intentie helder is",
+      "passed": true,
+      "evidence": "Uitkomst is alleen doorvragen; er komt pas een plan 'zodra je dit invult'."
+    }
+  ]
+}

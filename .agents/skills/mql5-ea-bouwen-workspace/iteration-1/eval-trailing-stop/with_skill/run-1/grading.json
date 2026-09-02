@@ -1,0 +1,28 @@
+{
+  "eval_id": 2,
+  "eval_name": "uitbreid-plan-trailing-stop",
+  "run_number": 1,
+  "summary": { "pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4 },
+  "expectations": [
+    {
+      "text": "Voor een bestaande EA wordt eerst een uitbreidingsplan geschetst (waar de trailing past, welke nieuwe inputs) voordat er code komt",
+      "passed": true,
+      "evidence": "01_uitbreidingsplan.md schetst plaatsing, nieuwe inputs-groep en verplaatsingsregel vóór code."
+    },
+    {
+      "text": "Het plan wordt in of naast de bestaande README vastgelegd",
+      "passed": true,
+      "evidence": "README_uitbreiding.md is een fragment om in de InballanceBreakout-README te voegen met nieuwe inputs-tabel."
+    },
+    {
+      "text": "Er wordt voorgesteld het als één overzichtelijke stap te bouwen (MINOR, _V.x.1.y) — niet alles ineens",
+      "passed": true,
+      "evidence": "Plan benoemt MINOR '_V.x.1.y' en 'dit wordt één hap'."
+    },
+    {
+      "text": "De stap eindigt met een checkpointvraag",
+      "passed": true,
+      "evidence": "04_checkpoint.md vraagt of de AI dit als één stap mag bouwen of eerst bijsturen."
+    }
+  ]
+}

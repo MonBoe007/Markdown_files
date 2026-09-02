@@ -1,0 +1,27 @@
+{
+  "eval_id": 1,
+  "eval_name": "eerst-plan-dan-build-bollinger",
+  "prompt": "Bouw een nieuwe EA voor een Bollinger-rangerevertie strategie op H1, met nieuwsfilter, volgens onze huisregels.",
+  "assertions": [
+    {
+      "text": "De output begint met een algemene architectuur-schets (modules/inputs/dataflow) vóór alle code",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "Er is een README-plan met Status + roadmap-versienummers in de EA-map",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "De EA wordt opgebouwd in kleine stappen: v0.0.0 is slechts een skeleton (indicators + lezen + logging), geen handelslogica",
+      "passed": false,
+      "evidence": ""
+    },
+    {
+      "text": "De stap eindigt met een checkpointvraag aan de gebruiker om het bouwtempo te bevestigen",
+      "passed": false,
+      "evidence": ""
+    }
+  ]
+}

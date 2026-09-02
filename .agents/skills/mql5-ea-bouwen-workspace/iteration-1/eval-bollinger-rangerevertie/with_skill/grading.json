@@ -1,0 +1,28 @@
+{
+  "eval_id": 1,
+  "eval_name": "eerst-plan-dan-build-bollinger",
+  "run_number": 1,
+  "summary": { "pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4 },
+  "expectations": [
+    {
+      "text": "De output begint met een algemene architectuur-schets (modules/inputs/dataflow) vóór alle code",
+      "passed": true,
+      "evidence": "01_architectuur_schets.md staat vóór het .mq5 en beschrijft modules, dataflow, inputs en ontester-keuze."
+    },
+    {
+      "text": "Er is een README-plan met Status + roadmap-versienummers in de EA-map",
+      "passed": true,
+      "evidence": "README.md heeft 'Status: v0.0.0', inputs-tabel en een Roadmap met v0.1.x/v0.2.x/v0.3.x."
+    },
+    {
+      "text": "De EA wordt opgebouwd in kleine stappen: v0.0.0 is slechts een skeleton (indicators + lezen + logging), geen handelslogica",
+      "passed": true,
+      "evidence": "BollingerMeanReversion_V.0.0.0.mq5 bevat alleen banden lezen+loggen; header meldt 'nog GEEN handelslogica'."
+    },
+    {
+      "text": "De stap eindigt met een checkpointvraag aan de gebruiker om het bouwtempo te bevestigen",
+      "passed": true,
+      "evidence": "04_checkpoint.md vraagt expliciet 'door naar v0.1.x?' en biedt bijstuur-opties."
+    }
+  ]
+}

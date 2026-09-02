@@ -1,0 +1,23 @@
+{
+  "skill_name": "mql5-ea-bouwen",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bouw een nieuwe EA voor een Bollinger-rangerevertie strategie op H1, met nieuwsfilter, volgens onze huisregels.",
+      "expected_output": "De AI schetst eerst de algemene architectuur (modules/inputs/dataflow), legt dat vast als een README.md met Status + roadmap-versienummers in de EA-map, en begint daarna de EA interactief versie per versie op te bouwen met kleine code-snippets (v0.0.0 skeleton). Elke stap eindigt met een checkpointvraag aan de gebruiker. Output is in het Nederlands en volgt de huisstijl.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Breid mijn InballanceBreakout EA uit met een trailing stop. Schets eerst het plan.",
+      "expected_output": "Voor een bestaande EA schetst de AI eerst het uitbreidingsplan (waar de trailing stop past, welke nieuwe inputs), legt het plan in/naast de bestaande README vast, en stelt daarna voor om het in één stap als nieuwe versie (MINOR, _V.x.1.y) te bouwen — niet alles in één keer doorkloppen.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "maak een ea voor coins",
+      "expected_output": "Omdat de strategie vaag is (geen handelsplan, tf, entry/exits), vraagt de AI eerst door i.p.v. meteen code te schrijven: het schetst nog geen volwaardig README-plan en stelt gerichte vragen (welke munt, tijdframe, signaal, risico).",
+      "files": []
+    }
+  ]
+}
