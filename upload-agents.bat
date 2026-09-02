@@ -5,39 +5,15 @@ cd /d "%~dp0"
 echo.
 echo === Markdown_files: agent-skills uploaden naar GitHub (MonBoe007/Markdown_files) ===
 echo.
-
-rem --- Bron en doel ---
-set "BRON=%USERPROFILE%\.agents\skills"
-set "DOEL=%~dp0.agents\skills"
-
-if not exist "%BRON%" (
-    echo *** FOUT: bronmap niet gevonden: %BRON% ***
-    pause
-    exit /b 1
-)
-mkdir "%DOEL%" 2>nul
-
-echo Kopieren van: %BRON%
-echo Naar:          %DOEL%
-echo (map _backups wordt overgeslagen)
+echo Deze map IS je skills-map (C:\Users\ramon\.agents).
+echo Alles hierin wordt gecommit en gepusht.
 echo.
 
-rem --- Alles kopieren, nooit verwijderen (/E, geen /MIR) ---
-robocopy "%BRON%" "%DOEL%" /E /XD _backups /NFL /NDL /NJH /NJS
-set "ROBOCODE=%ERRORLEVEL%"
-if %ROBOCODE% GEQ 8 (
-    echo.
-    echo *** FOUT tijdens kopieren - robocopy-code %ROBOCODE% ***
-    pause
-    exit /b 1
-)
-
-echo.
 echo === Status (wijzigingen t.o.v. GitHub) ===
 git status --short
 echo.
 
-rem --- Veiligheidscheck: geen verwijderingen toestaan ---
+rem --- Veiligheidscheck: geen verwijderingen zonder bevestiging ---
 set "DELETIONS="
 for /f "usebackq delims=" %%a in (`git status --porcelain ^| findstr /r /c:"^ D" /c:"^D "`) do set "DELETIONS=1"
 if defined DELETIONS (

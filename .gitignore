@@ -1,3 +1,6 @@
+# Backups van skills (worden nooit geupload)
+_backups/
+
 # Python bytecode (skill-creator scripts)
 __pycache__/
 *.pyc
