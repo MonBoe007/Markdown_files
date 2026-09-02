@@ -1,0 +1,2 @@
+# Windows batch-bestanden moeten CRLF-regeleinden hebben (anders parsefouten in cmd)
+*.bat text eol=crlf
