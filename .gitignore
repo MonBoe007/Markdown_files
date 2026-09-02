@@ -1,0 +1,8 @@
+# Python bytecode (skill-creator scripts)
+__pycache__/
+*.pyc
+
+# OS rommel
+Thumbs.db
+desktop.ini
+.DS_Store
