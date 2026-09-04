@@ -53,9 +53,9 @@ C:\Users\ramon\AppData\Roaming\MetaQuotes\Terminal\492CD01931BD0D07A159AEF5B29BF
 - ❌ **Geen `git commit`/`git push`** — nooit committen zonder expliciete vraag. De gebruiker
   uploadt zelf met `save.bat` / `save.sh`. Waarschuw als de gebruiker om een commit vraagt
   zonder dat dit expliciet de bedoeling is.
-- ❌ **Gedeelde bestanden niet wijzigen zonder te vragen** — building blocks en ontester-kopieën
-  (`MainFunctionBuildingBlocks_V.0.0.2.mqh`, `ontester_V.0.0.9.mqh` in `ExpertMACD\`,
-  `WyckoffMeanReversion\`, `OntesterTemplate\`) beïnvloeden alle EA's.
+- ❌ **Gedeelde bestanden niet wijzigen zonder te vragen** — building blocks (`Blocks\`) en
+  ontester-bestanden (bron `ExpertMACD\ontester_V.0.0.9.mqh`, integration-block
+  `Blocks\Ontester_V.0.0.9.mqh`, resterende lokale kopieën) beïnvloeden alle EA's.
 - ❌ Geen `OnTester*`-handlers in een EA definiëren (die levert de ontester-include).
 - ❌ Het done-register (`<bucket>_done.csv` in de Common-map) nooit verwijderen.
 
@@ -66,7 +66,10 @@ Bij elke codeer-wijziging geldt (volledige lijst in `_docs/CODEREGELS.md`):
 - Elke EA in een eigen submap `Main.RamonEA\<Naam>\<Naam>_V.<MAJOR>.<MINOR>.<PATCH>.mq5`
   — let op de **punt na de V** (`_V.0.0.0`, niet `_V000`).
 - `#property version "1.00"` (formaat `xxx.yyy`).
-- Altijd includen: `<Trade/Trade.mqh>` en `MainFunctionBuildingBlocks_V.0.0.2.mqh`.
+- Includes: `<Trade/Trade.mqh>` altijd als eerste; daarna alleen de losse blocks uit
+  `Blocks\` die de EA gebruikt (elk op een eigen `#include`-regel). Speciale blocks:
+  het ontester-integration-block ná de inputs met `#define EA_InputValues` ervoor
+  (CODEREGELS §3/§6).
 - Inputs groeperen met `input group "=====Naam====="`, namen met `Inp`-prefix.
 - Risicomanagement: `InpPercLots`/`InpMoneyLots`/`InpFixedLots`, **exact 1 > 0**, validatie in `OnInit`.
 - Alles filteren op magic number (posities én pending orders).
@@ -75,21 +78,41 @@ Bij elke codeer-wijziging geldt (volledige lijst in `_docs/CODEREGELS.md`):
 
 ## Ontester & nieuwe EA — kernpunt
 
-- Elke backtest-EA heeft **zijn eigen lokale ontester-kopie** (`ontester_V.0.0.9.mqh`) in de
-  eigen map; de bron staat in `ExpertMACD\`. Verbeter je de bron, zet de wijziging over naar
-  de kopieën van andere EA's (WyckoffMeanReversion en OntesterTemplate hebben er ook één).
+- Elke backtest-EA includeert het **gedeelde ontester-integration-block**
+  `..\MainFunctionBuildingBlocks\Blocks\Ontester_V.0.0.9.mqh` — géén eigen lokale
+  ontester-kopie. Alleen de nog-niet-gemigreerde EA's (ExpertMACD, WyckoffMeanReversion,
+  OntesterTemplate, fractalBreakOfStructure) gebruiken hun lokale kopie tijdelijk en stappen
+  bij hun eerstvolgende wijziging over (CODEREGELS §6).
 - **Nieuwe EA bouwen = de vaste route:** kopieer `Main.RamonEA/OntesterTemplate/`, vervang
-  `VOORBEELDSTRATEGIE`, houd `EA_InputValues` + `Ontester_CurrentCombo()` exact synchroon met
-  de input-declaraties (zelfde inputs, zelfde volgorde), en definieer **nooit zelf** `OnTester*`.
+  `VOORBEELDSTRATEGIE`, zet de ontester-include om naar het integration-block (vorige bullet),
+  houd `EA_InputValues` + `Ontester_CurrentCombo()` exact synchroon met de input-declaraties
+  (zelfde inputs, zelfde volgorde), en definieer **nooit zelf** `OnTester*`.
 - De ontester-hooks in een EA: `#define EA_InputValues "..."` vóór de include,
-  `#include "ontester_V.0.0.9.mqh"` ná de inputs, `Ontester_SkipIfDone()` als eerste in `OnInit`
-  (return `Ontester_SkipReturnCode()`, altijd `INIT_SUCCEEDED`), `Ontester_ShouldStop()` als
-  eerste in `OnTick`.
+  `#include "..\MainFunctionBuildingBlocks\Blocks\Ontester_V.0.0.9.mqh"` ná de inputs,
+  `Ontester_SkipIfDone()` als eerste in `OnInit` (return `Ontester_SkipReturnCode()`, altijd
+  `INIT_SUCCEEDED`), `Ontester_ShouldStop()` als eerste in `OnTick`.
 - Backtest-regels: Optimization = "Complete" (geen genetische), lokaal draaien (geen Cloud
   Network), zelfde raster/datumbereik tussen sessies. Done-register staat in de Common-map
   (`FILE_COMMON`) omdat tester-agents een eigen sandbox hebben.
 - Versiebeleid: MAJOR bump scheidt de backtest-data (eigen bucket `_V.<MAJOR>`), MINOR/PATCH
   delen de bucket.
+
+## Verwijzingen zijn context, geen opdracht
+
+De paden en voorbeelden in dit skill en in CONTEXT.md zijn **documentatie**, geen
+instructies om iets te bouwen. Bewaak dit bij élke taak:
+
+1. **Verifieer dat een genoemd pad of bestand bestaat** voordat je het als richting,
+   voorbeeld of uitgangspunt gebruikt (even op schijf checken). Bestaat het niet? Meld
+   dat dan en ga door met wat de gebruiker wél gevraagd heeft.
+2. **Een recent toegevoegd of gewijzigd bestand is geen opdracht.** Dat er bv. een nieuwe
+   indicator in de repo staat, betekent niet dat de gebruiker daar een EA bij wil.
+3. **Haal de opdracht of strategie alléén uit wat de gebruiker zegt.** Niet uit
+   doc-verwijzingen, niet uit gewijzigde bestanden, niet uit voorbeelden. Staat de
+   strategie niet in de vraag? Vraag er dan eerst naar vóór je een plan maakt.
+4. **Presenteer nooit een eigen strategie-hypothese als plan.** Wil je een richting
+   voorleggen, doe dat als expliciete vraag ("bedoel je misschien...?"), niet als
+   uitgewerkt voorstel.
 
 ## Verwijzingen (lees alleen wat de taak nodig heeft)
 
@@ -101,7 +124,6 @@ Bij elke codeer-wijziging geldt (volledige lijst in `_docs/CODEREGELS.md`):
 | Ontester-sjabloon gebruiken | `Main.RamonEA/OntesterTemplate/README_ontester_template.md` |
 | Nieuwsfilter | `Main.RamonEA/NieuwsFilter/README.md` |
 | BOS/CHoCH library | `Main.RamonEA/BreakStruct/README.md` |
-| Fractal BOS/CHoCH EA | `Main.RamonEA/FractalBreakOfStructure/README.md` |
 | Voorbeeld-EA huisstijl | `Main.RamonEA/BreakoutEA/BreakoutEA_V.0.0.3.mq5` |
 | Voorbeeld-EA + lokale ontester | `Main.RamonEA/WyckoffMeanReversion/WyckoffMeanReversion_V.0.0.0.mq5` |
 

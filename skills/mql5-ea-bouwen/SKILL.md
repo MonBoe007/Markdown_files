@@ -1,15 +1,15 @@
 ---
 name: mql5-ea-bouwen
-description: "Bouwt een MQL5 Expert Advisor (EA) in Ramon's repo op de vaste 'plan eerst, bouw daarna in kleine stappen'-manier: eerst de code-algemeen schetsen (modules, dataflow, inputs), dat plan als README.md in de EA-map vastleggen, en de EA dan INTERACTIEF versie voor versie opbouwen via kleine code-snippets (per stap een nieuw _V.x.y.z-bestand + checkpoint). Gebruik dit skill wanneer Ramon een nieuwe strategie 'in code wil zetten', een EA wil bouwen of opzetten, of een bestaande EA stap voor stap wil uitbreiden (trailing stop, nieuwsfilter, entry-logica, enz.) — ook als hij alleen maar een handelsidee beschrijft en niet letterlijk om een plan of een build vraagt. Werkt samen met mql5-onboarding (laadt de huisregels); dit skill levert de plan+build-workflow erbovenop."
+description: "Bouwt een MQL5 Expert Advisor (EA) in Ramon's repo op de vaste 'plan eerst, bouw daarna in kleine stappen'-manier: eerst de code-algemeen schetsen (modules, dataflow, inputs), dat plan als README.md + ROADMAP.md in de EA-map vastleggen, en de EA dan INTERACTIEF versie voor versie opbouwen via kleine code-snippets (per stap een nieuw _V.x.y.z-bestand + checkpoint). Gebruik dit skill wanneer Ramon een nieuwe strategie 'in code wil zetten', een EA wil bouwen of opzetten, of een bestaande EA stap voor stap wil uitbreiden (trailing stop, nieuwsfilter, entry-logica, enz.) — ook als hij alleen maar een handelsidee beschrijft en niet letterlijk om een plan of een build vraagt. Werkt samen met mql5-onboarding (laadt de huisregels); dit skill levert de plan+build-workflow erbovenop."
 ---
 
 # MQL5 EA-bouwen — plan eerst, bouw in kleine stappen
 
 Dit skill begeleidt de vaste "Ramon-werkwijze" voor het klaarmaken van een EA.
-De kern: **eerst het algemeen plaatje en een plan in de README, dán de code — en die
-code groeit één overzichtelijk onderdeel per stap**, versie voor versie. Dit is bewust
+De kern: **eerst het algemeen plaatje en het plan in `README.md` + `ROADMAP.md`, dán de
+code — en die code groeit één overzichtelijk onderdeel per stap**, versie voor versie. Dit is bewust
 anders dan alles in één berg kloppen: een EA is makkelijk verkeerd te bouwen, en kleine,
-begrepen stappen zijn controleerbaar en corrigeerbaar. De README met het plan is de
+begrepen stappen zijn controleerbaar en corrigeerbaar. README.md + ROADMAP.md samen zijn de
 gedeelde waarheid waar jij en de AI steeds naar terugverwijzen.
 
 ## Complementair aan de andere skills
@@ -25,8 +25,10 @@ gedeelde waarheid waar jij en de AI steeds naar terugverwijzen.
 
 Volg de laadstap van `mql5-onboarding`: lees CONTEXT.md en CODEREGELS.md; bij een **nieuwe**
 EA start je vanuit `Main.RamonEA/OntesterTemplate/` en lees je
-`OntesterTemplate/README_ontester_template.md`. Referentie van "groeien per versie":
-`Main.RamonEA/FractalBreakOfStructure/` — plan in de README, één doel per versienummer.
+`OntesterTemplate/README_ontester_template.md`. De werkwijze "groeien per versie" werkt als
+in Fase 2-4 van dit skill; de vaste vorm staat in het generieke opbouwplan
+`references/roadmap-template.md`: één doel per versienummer — en dat plan komt in een
+**apart `ROADMAP.md`** in de EA-map, **niet** in de README (zie Fase 3).
 
 ## Fase 1 — Intentie vastleggen
 
@@ -37,8 +39,11 @@ Stel kort vast, als het niet al in de vraag zit:
 - **Handelsplan** — elke stap in mensentaal: signaal, entry, stop, take-profit, money-management
 - **Extra eisen** — nieuwsfilter, trailing stop, OnTester voor Darwinex, enz.
 
-Onklaarheid: vraag door, óf stel de veiligste aanname voor zodat Ramon alleen maar hoeft te
-bevestigen. Maak het hem makkelijk om "ja" te zeggen.
+Onklaarheid: vraag door. Een aanname voorstellen mag alléén als Ramon die richting zelf
+heeft geopperd of bevestigd ("bedoel je X, zoals je net zei?") — maak het hem zo makkelijk
+mogelijk om "ja" te zeggen. Verzin nooit zelf een strategie: verwijzingen in de docs,
+recent gewijzigde bestanden (bv. een nieuwe indicator) en voorbeeld-mappen zijn context,
+geen opdracht.
 
 ## Fase 2 — Architectuur schetsen (algemeen plaatje, vóór code)
 
@@ -67,7 +72,7 @@ uitleggen, is er eigenlijk twee.
 
 Schrijf in `Main.RamonEA/<Naam>/` **twee** documenten:
 
-**`README.md`** — wát de EA is (vaste vorm, zie FractalBreakOfStructure):
+**`README.md`** — wát de EA is (vaste vorm, zie `references/roadmap-template.md`):
 - **Status** bovenaan — welke versie staat klaar, wat zit er wel/niet in; schuift mee met elke
   bevestigde bouwstap (zie Fase 4, stap 6).
 - Een **korte uitleg** van de strategie en het plan.
@@ -140,8 +145,11 @@ makkelijker te beoordelen én te corrigeren dan een grote slok code.
 
 1. Kopieer `Main.RamonEA/OntesterTemplate/` naar de nieuwe EA-map.
 2. Vervang `VOORBEELDSTRATEGIE` in het `.mq5`.
-3. Lokale `ontester_V.0.0.9.mqh` staat in de eigen EA-map (nooit de gedeelde bron direct
-   includen).
+3. Ontester-include = het gedeelde integration-block
+   `..\MainFunctionBuildingBlocks\Blocks\Ontester_V.0.0.9.mqh`, ná de inputs en met
+   `#define EA_InputValues` er vóór (CODEREGELS §6). Kopieer je vanuit OntesterTemplate
+   (die heeft nog een lokale kopie), vervang de lokale ontester-include dan door dit
+   block — geen eigen lokale ontester-kopie in de EA-map.
 4. Houd `EA_InputValues` + `Ontester_CurrentCombo()` synchroon met de inputs (stap 5 hierboven);
    de twee ontester-inputs horen níet in `EA_InputValues`.
 5. Definieer **nooit zelf** `OnTester*`-handlers — de include levert ze.
@@ -168,7 +176,8 @@ makkelijker te beoordelen én te corrigeren dan een grote slok code.
 
 ## Voorbeeld van groeien per versie
 
-`Main.RamonEA/FractalBreakOfStructure/` is een één-op-één voorbeeld van deze werkwijze:
-`v0.0.0` bevatte alleen het fractal-deel (README-status "schoon begin"), en volgende versies
-bouwden daar stap voor stap swing-levels → break-detectie → entries op, telkens als een nieuwe
-versie, elk bevestigd bij de gebruiker.
+Het generieke voorbeeldplan in `references/roadmap-template.md` laat de werkwijze zien:
+v0.0.0 alleen het skeleton, daarna één functie of inputs-groep per versie, elke bouwstap
+door de gebruiker bevestigd. Bestaat er in de repo een echte EA die zo is gebouwd (README +
+ROADMAP per versie)? Gebruik die map dan als levend voorbeeld — maar controleer eerst dat
+de map daadwerkelijk bestaat (verwijzingen zijn context, geen opdracht).

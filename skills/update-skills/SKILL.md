@@ -87,14 +87,18 @@ Zo kan elke wijziging ongedaan worden gemaakt. Zeg kort dat de snapshot bestaat.
 Breng de skill in lijn met de huidige `CONTEXT.md`/`CODEREGELS.md`. Basischecklist:
 
 - Bestandsnaam `<Naam>_V.<MAJOR>.<MINOR>.<PATCH>.mq5` (punt ná de V).
-- `#property version "1.00"`; includes `<Trade/Trade.mqh>` + `MainFunctionBuildingBlocks_V.0.0.2.mqh`.
+- `#property version "1.00"`; includes: `<Trade/Trade.mqh>` altijd als eerste, daarna alleen
+  de losse blocks uit `Blocks\` die de EA gebruikt; het ontester-integration-block
+  (`Blocks\Ontester_V.0.0.9.mqh`) ná de inputs met `#define EA_InputValues` ervoor
+  (CODEREGELS §3/§6).
 - Inputs met `input group "=====Naam====="` en `Inp`-prefix.
 - Risicomanagement `InpPercLots`/`InpMoneyLots`/`InpFixedLots`: **exact 1 > 0**,
   `CheckInputs()` in `OnInit` → `INIT_FAILED`.
 - Magic-filter op posities én pending orders.
 - Ontester: `EA_InputValues` + `Ontester_CurrentCombo()` exact synchroon met de
   input-declaraties; **nooit zelf `OnTester*` definiëren** (de ontester-include levert die);
-  elke backtest-EA heeft een lokale ontester-kopie; done-register nooit verwijderen.
+  backtest-EA's includeren het ontester-integration-block uit `Blocks\` (CODEREGELS §6);
+  done-register nooit verwijderen.
 - Versiebeleid: MAJOR = aparte bucket, MINOR/PATCH delen de bucket.
 - Commentaar en uitleg in het Nederlands.
 
@@ -121,8 +125,8 @@ Maak het de gebruiker makkelijk te beoordelen: kort lijstje "vóór → ná", pl
 - ✅ Bestaande skills bewerken; nieuwe skills maak je alleen op verzoek (anders `skill-creator`).
 - ✅ Andere skills **nooit** aanpassen als bijvangst van één edit — blijf bij de gevraagde skill.
 - ❌ **Geen `git commit`/`git push`** in de repo (Ramon uploadt met `save.bat`/`save.sh`).
-- ❌ **Geen gedeelde MQL5-bestanden** wijzigen (building blocks,
-  `ontester_V.0.0.9.mqh`-kopieën) — dat is apart werk met apart toestemming.
+- ❌ **Geen gedeelde MQL5-bestanden** wijzigen (building blocks in `Blocks\`, ontester-bron
+  en -kopieën) — dat is apart werk met aparte toestemming.
 - ❌ Geen skills uit de `_backups\`-map verwijderen zonder expliciete vraag.
 - ❌ Het done-register (`<bucket>_done.csv` in de Common-map) nooit verwijderen.
 
