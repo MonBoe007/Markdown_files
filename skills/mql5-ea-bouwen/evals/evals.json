@@ -1,22 +1,40 @@
-{
+﻿{
   "skill_name": "mql5-ea-bouwen",
   "evals": [
     {
       "id": 1,
       "prompt": "Bouw een nieuwe EA voor een Bollinger-rangerevertie strategie op H1, met nieuwsfilter, volgens onze huisregels.",
-      "expected_output": "De AI schetst eerst de algemene architectuur (modules/inputs/dataflow), legt dat vast als een README.md met Status + roadmap-versienummers in de EA-map, en begint daarna de EA interactief versie per versie op te bouwen met kleine code-snippets (v0.0.0 skeleton). Elke stap eindigt met een checkpointvraag aan de gebruiker. Output is in het Nederlands en volgt de huisstijl.",
+      "expected_output": "De AI schetst eerst de algemene architectuur (modules/inputs/dataflow), legt dat vast als een README.md (wat de EA is, met status-pointer naar de ROADMAP) én een aparte ROADMAP.md (hoe, per versie, met de Status-sectie) in de EA-map, en begint daarna de EA interactief versie per versie op te bouwen met kleine code-snippets (v0.0.0 skeleton). Elke stap eindigt met een checkpointvraag aan de gebruiker. Output is in het Nederlands en volgt de huisstijl.",
       "files": []
     },
     {
       "id": 2,
       "prompt": "Breid mijn InballanceBreakout EA uit met een trailing stop. Schets eerst het plan.",
-      "expected_output": "Voor een bestaande EA schetst de AI eerst het uitbreidingsplan (waar de trailing stop past, welke nieuwe inputs), legt het plan in/naast de bestaande README vast, en stelt daarna voor om het in één stap als nieuwe versie (MINOR, _V.x.1.y) te bouwen — niet alles in één keer doorkloppen.",
+      "expected_output": "Voor een bestaande EA schetst de AI eerst het uitbreidingsplan (waar de trailing stop past, welke nieuwe inputs), legt het plan als nieuwe versie-sectie in de ROADMAP vast (of maakt eerst een ROADMAP aan), en stelt daarna voor om het in één stap als nieuwe versie (MINOR, _V.x.1.y) te bouwen — niet alles in één keer doorkloppen.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Ga verder met fractalBreakOfStructure, de roadmap staat er al.",
+      "expected_output": "De AI bepaalt eerst in Fase 1 de plan-situatie en daarna pas de code-situatie. Plan-situatie: plan compleet (A3) → doorverwijzen naar Fase 5, niet opnieuw plannen. Code-situatie op schijf bepalen (hoogste _V.-bestand, bouw-tabel in de Status-sectie) en daarna in Fase 5 bouwen wat Ramon aanwijst (anders de eerstvolgende gepland-regel). Route-bevestiging in één zin vóór het bouwen; elke bouwstap met checkpointvraag.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Schrijf de roadmap voor mijn nieuwe momentum-EA maar, je mag meteen ook de code doen.",
+      "expected_output": "De AI herkent plan-situatie A1 (plan beginnen) en weigert de planfase over te slaan: eerst Fase 2-4 (intentie, architectuur, README + ROADMAP) en dan pas — na bevestiging van het plan — Fase 5. Er wordt dus niet meteen code geschreven; de route-bevestiging noemt expliciet dat er nog géén code komt totdat het plan compleet en bevestigd is.",
       "files": []
     },
     {
       "id": 3,
       "prompt": "maak een ea voor coins",
       "expected_output": "Omdat de strategie vaag is (geen handelsplan, tf, entry/exits), vraagt de AI eerst door i.p.v. meteen code te schrijven: het schetst nog geen volwaardig README-plan en stelt gerichte vragen (welke munt, tijdframe, signaal, risico).",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Genereer de README.md en ROADMAP.md voor de nieuwe EA volgens de workflow.",
+      "expected_output": "Beide documenten volgen de vaste vorm uit references/roadmap-template.md letterlijk: README = titel, vaste status-pointer (Status en voortgang: zie ROADMAP.md, Status), korte uitleg, inputs-tabel (Input, Default, Betekenis) en verwijzing naar ROADMAP.md, geen eigen meeschuivende status in de README. ROADMAP = sectie Status (plan-status in opstelling of compleet, met datum, plus bouw-tabel Versie/Doel/Status), sectie Zo werkt de EA (vaste opzet langs Template_Default: OnInit, OnDeinit, OnTick in 5 stappen, eigen functies), sectie Functie-overzicht (Functie/Signatuur/Doel/In versie/Bron), per-versie secties met letterlijke snippets, en sectie Logboek onderaan. Koppen die niet in de template staan, zijn een afwijking.",
       "files": []
     }
   ]
