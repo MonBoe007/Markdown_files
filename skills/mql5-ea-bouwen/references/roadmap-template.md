@@ -52,6 +52,14 @@ Eén sectie bovenin, twee delen:
   (Fase 5) kan starten. Nieuwe versie-secties later toegevoegd (uitbreiding)? Zet de
   plan-status tijdelijk terug op `in opstelling` tot die secties bevestigd zijn, en
   werk de datum bij.
+- Bestaande stap tussenvoegen (zoals een vervroegde tussenstap)? Voeg hem in als
+  nieuwe versie en schuif de bestaande versienummers op (v0.1.0 wordt v0.2.0,
+  enz.). Hergebruik géén nummer van een andere stap en verschuif versies met
+  status `klaar` nooit. Het Logboek is chronologisch: bestaande regels blijven
+  staan en krijgen één extra regel die de renummering vastlegt (wát verschoof
+  en waarom). Kruisverwijzingen ("uitgebreid in v0.x.0", het Functie-overzicht,
+  OnTick-referenties) worden in dezelfde sessie mee verplaatst — geen dubbele
+  of zwevende versienummers achterlaten.
 
 **Bouw per versie** (`gepland` -> `in bouw` -> `klaar`):
 
